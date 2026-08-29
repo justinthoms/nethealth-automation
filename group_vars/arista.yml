@@ -1,0 +1,5 @@
+---
+# Keep credentials out of Git.
+# Recommended: use Ansible Vault for secrets.
+# Example:
+# ansible_password: "{{ vault_arista_password }}"

@@ -1,0 +1,72 @@
+---
+- name: Network Health Check
+  hosts: arista
+  gather_facts: false
+
+  tasks:
+    - name: Collect device version
+      arista.eos.eos_command:
+        commands:
+          - show version
+      register: version_output
+
+    - name: Collect interface status
+      arista.eos.eos_command:
+        commands:
+          - show interfaces status
+      register: interface_output
+
+    - name: Collect IP interface status
+      arista.eos.eos_command:
+        commands:
+          - show ip interface brief
+      register: ip_interface_output
+
+    - name: Collect routing table
+      arista.eos.eos_command:
+        commands:
+          - show ip route
+      register: route_output
+
+    - name: Collect BGP summary
+      arista.eos.eos_command:
+        commands:
+          - show ip bgp summary
+      register: bgp_output
+
+    - name: Collect VLAN information
+      arista.eos.eos_command:
+        commands:
+          - show vlan
+      register: vlan_output
+
+    - name: Collect ARP table
+      arista.eos.eos_command:
+        commands:
+          - show ip arp
+      register: arp_output
+
+    - name: Collect CPU information
+      arista.eos.eos_command:
+        commands:
+          - show processes top once
+      register: cpu_output
+
+    - name: Collect system information
+      arista.eos.eos_command:
+        commands:
+          - show hostname
+          - show clock
+      register: system_output
+
+    - name: Ping 1.1.1.1
+      arista.eos.eos_command:
+        commands:
+          - ping 1.1.1.1 repeat 5
+      register: ping_output
+
+    - name: Generate HTML report
+      ansible.builtin.template:
+        src: health_report.html.j2
+        dest: "reports/{{ inventory_hostname }}_health_report.html"
+      delegate_to: localhost

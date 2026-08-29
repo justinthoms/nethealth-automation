@@ -1,0 +1,13 @@
+# Secrets
+*.vault
+vault_password_file
+.env
+*.secret
+
+# Generated reports
+reports/*.html
+
+# Ansible
+*.retry
+__pycache__/
+.ansible/

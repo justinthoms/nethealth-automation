@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Network Health Report - {{ inventory_hostname }}</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 40px; background: #f4f6f8; color: #222; }
+h1 { margin-bottom: 5px; }
+.card { background: #fff; padding: 20px; margin: 18px 0; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+pre { background: #111; color: #eee; padding: 15px; overflow-x: auto; border-radius: 6px; }
+.meta { color: #555; }
+</style>
+</head>
+<body>
+<h1>Network Health Report</h1>
+<p class="meta"><strong>Device:</strong> {{ inventory_hostname }} | <strong>IP:</strong> {{ ansible_host }}</p>
+
+<div class="card"><h2>Ping - 1.1.1.1</h2><pre>{{ ping_output.stdout[0] }}</pre></div>
+<div class="card"><h2>Device Version</h2><pre>{{ version_output.stdout[0] }}</pre></div>
+<div class="card"><h2>Interface Status</h2><pre>{{ interface_output.stdout[0] }}</pre></div>
+<div class="card"><h2>IP Interface Status</h2><pre>{{ ip_interface_output.stdout[0] }}</pre></div>
+<div class="card"><h2>BGP Summary</h2><pre>{{ bgp_output.stdout[0] }}</pre></div>
+<div class="card"><h2>Routing Table</h2><pre>{{ route_output.stdout[0] }}</pre></div>
+<div class="card"><h2>VLAN</h2><pre>{{ vlan_output.stdout[0] }}</pre></div>
+<div class="card"><h2>ARP Table</h2><pre>{{ arp_output.stdout[0] }}</pre></div>
+<div class="card"><h2>CPU</h2><pre>{{ cpu_output.stdout[0] }}</pre></div>
+<div class="card"><h2>System</h2><pre>{{ system_output.stdout | join('\n') }}</pre></div>
+</body>
+</html>
